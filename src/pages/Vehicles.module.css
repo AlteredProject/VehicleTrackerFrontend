@@ -1,0 +1,59 @@
+.header {
+  display: flex;
+  justify-content: space-between;   /* title left, button right */
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--collumns), 1fr);
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+}
+
+.actions {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.statsLink {
+  width: 100%;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: border-color 0.15s;
+}
+
+.statsLink:hover {
+  border-color: var(--green);
+}
+
+.entryRow {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.addCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  min-height: 140px;
+  color: var(--text-muted);
+}

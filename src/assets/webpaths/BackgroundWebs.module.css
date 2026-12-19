@@ -1,0 +1,81 @@
+/* shared by all webs */
+.dashboard,
+.sidebar,
+.fullscreen {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dashboard path,
+.sidebar path,
+.fullscreen path {
+  fill: none;
+  stroke: var(--green);
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- sidebar (bottom left) ---------- */
+.sidebar {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 220px;
+}
+.sidebar path {
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+/* ---------- dashboard (top right) ---------- */
+.dashboard {
+  top: 0;
+  right: 0;
+  width: 600px;
+  max-width: 100%;
+  height: 260px;
+
+  mask-image: radial-gradient(ellipse at top right, black 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at top right, black 10%, transparent 70%);
+}
+
+.dashboard path {
+  stroke-width: 0.7;
+  opacity: 0.6;
+}
+
+/* ---------- fullscreen ---------- */
+.fullscreen {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fullscreen path {
+  stroke-width: 0.7;
+  opacity: 0.35;
+}
+
+/* ------------ corners ----------- */
+.corner {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: min(55vw, 900px);
+  height: 360px;
+}
+
+.corner path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 0.7;
+  opacity: 0.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.topRight { top: 0; right: 0; }
+
+.bottomLeft {
+  bottom: 0;
+  left: 0;
+  transform: rotate(180deg);   /* the same ribbon, flipped to the opposite corner */
+}

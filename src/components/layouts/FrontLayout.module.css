@@ -1,0 +1,40 @@
+/* FrontLayout.module.css */
+.front {
+  position: relative;      /* the webs are positioned inside this */
+  overflow: hidden;        /* clips the webs at the page edge */
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+}
+
+.logo {
+  width: 660px;
+  max-width: 100%;
+}
+
+.glass {
+  position: relative;      /* lets z-index work... */
+  z-index: 1;              /* ...so the box sits above the webs */
+  width: 100%;
+  max-width: 680px;
+  margin-top: 5vh;
+  padding: 50px clamp(24px, 10vw, 180px);   /* shrinks on small screens */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+
+  background: var(--glass-bg);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border: 1px solid rgba(50, 175, 85, 0.12);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.glassWide {
+  max-width: 960px;
+  padding: 40px clamp(24px, 5vw, 56px);   /* .glass has up to 180px side padding, which would squeeze the columns */
+}

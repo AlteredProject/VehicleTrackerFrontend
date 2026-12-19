@@ -1,0 +1,128 @@
+/* ---------- Page ---------- */
+.layout {
+  display: flex;
+  height: 100svh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: relative;
+  width: 20%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(to top right, rgb(0, 0, 0), rgb(37, 37, 37));
+}
+
+.sidebarContent {
+  position: relative;
+  z-index: 1;
+  /* sits above the green lines */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  display: block;
+  width: 80%;
+  margin: 8px 0 8px 12px;
+}
+
+/* ---------- Profile row ---------- */
+.userProfile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  padding: 16px 12px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.username {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--text-h);
+
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* ---------- Menu ---------- */
+.menu {
+  margin-top: 40px;
+}
+
+.menuBottom {
+  margin-top: auto;
+  /* pushes this group to the bottom */
+  margin-bottom: 16px;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px 16px 21px;
+  border-left: 3px solid transparent;
+  /* reserved space for the green bar */
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  transition: color 0.15s;
+}
+
+.menuItem:hover {
+  color: var(--text-h);
+}
+
+.menuItem.active {
+  border-left-color: var(--green);
+  color: var(--text-h);
+}
+
+.menuIcon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+
+.menuItem:hover .menuIcon,
+.menuItem.active .menuIcon {
+  opacity: 1;
+}
+
+
+/* ---------- Main content ---------- */
+.mainContent {
+  position: relative;
+  /* the dashboard webs attach to this */
+  width: 80%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mainScroll {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 24px;
+  overflow-y: auto;
+}

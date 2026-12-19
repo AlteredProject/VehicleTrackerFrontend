@@ -1,0 +1,47 @@
+.infoCard {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    min-width: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.infoCard h3 {
+    margin-bottom: 16px;
+}
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+}
+
+.infoItem {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.infoItem span {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.infoItem p {
+    font-size: var(--text-md);
+    color: var(--text-h);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* Smaller dashboard/card widths */
+@media (max-width: 600px) {
+    .infoGrid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,25 @@
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.chart h3 {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 800px) {
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+}
