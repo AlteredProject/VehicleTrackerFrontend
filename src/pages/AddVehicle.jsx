@@ -60,7 +60,7 @@ function AddVehicle() {
       body: JSON.stringify(vehicle),
     });
 
-    if(checkTokenValidity(response, navigation)) return;
+    if(!checkTokenValidity(confirmResult, navigation)) return;
 
     if (!confirmResult.ok) {
       const saveBody = await confirmResult.json();
