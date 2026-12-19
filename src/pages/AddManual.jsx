@@ -1,3 +1,5 @@
+import BASE_URL from "../config/api";
+
 import { checkTokenValidity, authHeaders } from "../services/auth";
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router";
@@ -51,7 +53,7 @@ function AddManual() {
         mileage: toNumber(form.mileage)
       }
 
-      const response = await fetch("/api/v1/vehicles/manual", {
+      const response = await fetch(`${BASE_URL}/vehicles/manual`, {
         method: "POST",
         headers: authHeaders(),
         body: JSON.stringify(body),

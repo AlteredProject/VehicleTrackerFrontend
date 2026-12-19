@@ -1,3 +1,5 @@
+import BASE_URL from "../config/api";
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import buttons from "../styles/buttons.module.css";
@@ -28,7 +30,7 @@ function CreateUser() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/v1/users", {
+      const response = await fetch(`${BASE_URL}/users`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

@@ -1,3 +1,5 @@
+import BASE_URL from "../config/api";
+
 import { checkTokenValidity, authHeaders } from "../services/auth";
 import { useParams } from "react-router";
 import { useState } from "react";
@@ -27,7 +29,7 @@ function AddMileageEntry() {
     setLoading(true);
 
     try {
-      const response = await fetch(`/api/v1/vehicles/${vehicleId}/mileage-entries`, {
+      const response = await fetch(`${BASE_URL}/vehicles/${vehicleId}/mileage-entries`, {
         method: "POST",
         headers: authHeaders(),
         body: JSON.stringify(form),

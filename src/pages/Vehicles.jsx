@@ -1,3 +1,5 @@
+import BASE_URL from "../config/api";
+
 import { useState, useEffect } from "react";
 import { NavLink } from "react-router";
 import { checkTokenValidity, authHeaders } from "../services/auth";
@@ -25,7 +27,7 @@ function Vehicles() {
   useEffect(() => {
     async function loadVehicles() {
       try {
-        const response = await fetch("/api/v1/vehicles", {
+        const response = await fetch(`${BASE_URL}/vehicles`, {
           method: "GET",
           headers: authHeaders()
         });

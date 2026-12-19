@@ -1,3 +1,5 @@
+import BASE_URL from "../config/api";
+
 import { checkTokenValidity, authHeaders } from "../services/auth";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -22,7 +24,7 @@ function AddVehicle() {
     setLoading(true);
 
     try {
-      const lookupResult = await fetch("/api/v1/vehicles/lookup", {
+      const lookupResult = await fetch(`${BASE_URL}/vehicles/lookup`, {
         method: "POST",
         headers: authHeaders(),
         body: JSON.stringify({ registrationNumber: registrationNumber.trim() }),

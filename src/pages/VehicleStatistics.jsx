@@ -1,3 +1,5 @@
+import BASE_URL from "../config/api";
+
 import { useState, useEffect } from "react";
 import { NavLink, useNavigate, useParams, useSearchParams } from "react-router";
 import { checkTokenValidity, authHeaders } from "../services/auth";
@@ -50,7 +52,7 @@ function VehicleStatistics() {
 
     async function load() {
       try {
-        const response = await fetch(`/api/v1/vehicles/${vehicleId}/statistics?period=${period}`, {
+        const response = await fetch(`${BASE_URL}/vehicles/${vehicleId}/statistics?period=${period}`, {
           headers: authHeaders()
         })
 
@@ -81,7 +83,7 @@ function VehicleStatistics() {
 
     async function loadVehicle() {
       try {
-        const response = await fetch(`/api/v1/vehicles/${vehicleId}`, {
+        const response = await fetch(`${BASE_URL}/vehicles/${vehicleId}`, {
           method: "GET",
           headers: authHeaders()
         })

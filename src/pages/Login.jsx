@@ -1,3 +1,5 @@
+import BASE_URL from "../config/api";
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { saveLogin } from "../services/auth";
@@ -24,7 +26,7 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/v1/auth/login", {
+      const response = await fetch(`${BASE_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
