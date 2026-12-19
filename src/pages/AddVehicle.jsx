@@ -54,7 +54,7 @@ function AddVehicle() {
   }
 
   async function handleConfirm(event) {
-    const confirmResult = await fetch("/api/v1/vehicles", {
+    const confirmResult = await fetch(`${BASE_URL}/vehicles`, {
       method: "POST",
       headers: authHeaders(),
       body: JSON.stringify(vehicle),
