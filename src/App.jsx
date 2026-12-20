@@ -21,6 +21,7 @@ import Settings from "./pages/Settings";
 
 import './App.css'
 import ProtectedRoute from "./services/ProtectedRoute";
+import EditVehicle from "./pages/EditVehicle";
 
 function App() {
 
@@ -54,6 +55,7 @@ function App() {
 
           <Route element={<FlowLayout wide />}>
             <Route path="/vehicles/add/manual" element={<AddManual />} />
+            <Route path="/vehicles/:vehicleId/edit" element={<EditVehicle />} />
           </Route>
 
         </Route>

@@ -8,6 +8,8 @@
 .sidebar {
   position: relative;
   width: 20%;
+  min-width: 200px;
+  flex-shrink: 0;
   height: 100%;
   overflow: hidden;
   background: linear-gradient(to top right, rgb(0, 0, 0), rgb(37, 37, 37));
@@ -113,8 +115,8 @@
 /* ---------- Main content ---------- */
 .mainContent {
   position: relative;
-  /* the dashboard webs attach to this */
-  width: 80%;
+  flex: 1;
+  min-width: 0;
   height: 100%;
   overflow: hidden;
 }
@@ -125,4 +127,30 @@
   height: 100%;
   padding: 24px;
   overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    width: 72px;
+    min-width: 0;
+  }
+
+  .logo {
+    width: 40px;
+    margin: 12px auto;
+  }
+
+  .label {
+    display: none;
+  }
+
+  .userProfile {
+    padding: 16px 0;
+  }
+
+  .menuItem {
+    justify-content: center;
+    gap: 0;
+    padding: 16px 0;
+  }
 }

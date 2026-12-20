@@ -5,6 +5,7 @@ import { logout, getUsername } from "../services/auth";
 import styles from "./layouts/MainLayout.module.css";
 
 import logo from "../assets/svgs/logo.svg";
+import logoSmall from "../assets/svgs/logoSmall.svg";
 import carIcon from "../assets/icons/car.png";
 import signOutIcon from "../assets/icons/sign-out.png";
 import infoIcon from "../assets/icons/info.png";
@@ -20,36 +21,39 @@ function Sidebar() {
         <nav className={styles.sidebar}>
         <div className={styles.sidebarContent}>
 
-          <img className={styles.logo} src={logo} alt="Vehicle Tracker" />
-
+          <picture >
+            <source media="(max-width: 600px)" srcSet={logoSmall} />
+            <img className={styles.logo} src={logo} alt="Vehicle Tracker" />
+          </picture>
+          
           <div className={styles.userProfile}>
             <div className={styles.avatar}>
               <AvatarIcon size={24} />
             </div>
 
-            <span className={styles.username}>{getUsername()}</span>
+            <span className={`${styles.username} ${styles.label}`}>{getUsername()}</span>
           </div>
 
           <div className={styles.menu}>
             <NavLink to="/vehicles" className={navClass}>
               <img className={styles.menuIcon} src={carIcon} alt="Vehicles" />
-              <span>VEHICLES</span>
+              <span className={styles.label}>VEHICLES</span>
             </NavLink>
             <NavLink to="/" className={navClass} onClick={logout}>
               <img className={styles.menuIcon} src={signOutIcon} alt="Logout" />
-              <span>LOG OUT</span>
+              <span className={styles.label}>LOG OUT</span>
             </NavLink>
           </div>
 
           <div className={`${styles.menu} ${styles.menuBottom}`}>
             <NavLink to="/about" className={navClass}>
               <img className={styles.menuIcon} src={infoIcon} alt="About" />
-              <span>ABOUT</span>
+              <span className={styles.label}>ABOUT</span>
             </NavLink>
 
             <NavLink to="/settings" className={navClass}>
               <img className={styles.menuIcon} src={settingsIcon} alt="Settings" />
-              <span>SETTINGS</span>
+              <span className={styles.label}>SETTINGS</span>
             </NavLink>
           </div>
 

@@ -1,8 +1,15 @@
 .header {
   display: flex;
-  justify-content: space-between;   /* title left, button right */
+  justify-content: space-between;
+  /* title left, button right */
   align-items: flex-start;
   margin-bottom: 24px;
+}
+
+.header button {
+  background: var(--glass-bg);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
 .grid {
@@ -12,12 +19,15 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--glass-bg);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
 .actions {
@@ -56,4 +66,20 @@
   border-style: dashed;
   min-height: 140px;
   color: var(--text-muted);
+}
+
+.edit {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gridToggle {
+    display: none;
+  }
 }

@@ -68,7 +68,7 @@ function Vehicles() {
           <p>Manage your vehicles and add entries</p>
         </div>
 
-        <button type="button" className={buttons.round} onClick={handleCollumns} aria-label="Change Grid Size">
+        <button type="button" className={`${buttons.round} ${styles.gridToggle}`} onClick={handleCollumns} aria-label="Change Grid Size">
           <img src={collumns === 2 ? grid2x2 : grid3x3} alt="" />
         </button>
       </div>
